@@ -17,16 +17,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Cryptography: AES-128/256-GCM encryption/decryption
 - Password generation: configurable secure passwords
 - ID generation: UUID (v4/v7), ULID, Nanoid
+- JWT (JSON Web Token): decode and validate JWT tokens
 - Information commands: length, width, counting
 - Flexible input handling: stdin, command-line arguments, file input
 - Line-by-line processing for batch operations
-- Comprehensive test coverage (45 unit tests, 14 integration tests)
+- Comprehensive test coverage (49 unit tests, 14 integration tests)
 
 ### Features
 - `crypto`: AES-GCM encryption support
 - `sm`: SM3 hash algorithm (Chinese national standard)
 - `regex`: Regular expression operations
 - `password`: Password and ID generation
+- `jwt`: JWT (JSON Web Token) decoding and validation
 - `advanced`: Unicode segmentation and normalization
 
 ### Technical

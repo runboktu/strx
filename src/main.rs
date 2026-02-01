@@ -143,5 +143,15 @@ fn execute_command(cmd: &strx::cli::Commands, input: &str) -> anyhow::Result<Str
         strx::cli::Commands::Count { what } => {
             ops::info::count(input, what).map_err(|e| anyhow::anyhow!("{}", e))
         }
+        #[cfg(feature = "jwt")]
+        strx::cli::Commands::Jwt {
+            secret,
+            algorithm,
+            format,
+        } => {
+            let fmt: ops::jwt::JwtOutputFormat = (*format).into();
+            ops::jwt::decode_jwt(input, &fmt, secret.as_deref(), algorithm.as_deref())
+                .map_err(|e| anyhow::anyhow!("{}", e))
+        }
     }
 }

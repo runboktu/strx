@@ -28,6 +28,12 @@ A command-line tool for string manipulation, encoding, hashing, and cryptography
 - AES-128/256-GCM encryption/decryption
 - SM4-ECB/CBC/GCM (Chinese national cipher)
 
+### JWT (JSON Web Tokens)
+- Decode JWT without validation
+- Validate JWT with secret key and algorithm
+- Multiple output formats: pretty, compact, header only, payload only
+- Supports common algorithms: HS256, HS384, HS512, RS256, RS384, RS512, PS256, PS384, PS512, ES256, ES384
+
 ### Password & ID Generation
 - Secure password generation with configurable options
 - UUID (v4/v7)
@@ -72,6 +78,12 @@ echo "hello 123 world 456" | strx extract "\d+" --all
 
 # Password generation
 strx genpass --length 24 --symbols
+
+# JWT decode (without validation)
+echo "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..." | strx jwt
+
+# JWT decode with validation
+echo "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..." | strx jwt --secret "your-secret" --algorithm hs256
 
 # UUID generation
 strx uuid v4
@@ -137,6 +149,16 @@ strx decrypt <cipher> --key <hex> [--nonce <hex>] [--tag <hex>] [--aad <text>]
 
 Ciphers: `aes-128-gcm`, `aes-256-gcm`, `sm4-ecb`, `sm4-cbc`, `sm4-gcm`
 
+### JWT
+```bash
+strx jwt [--secret <SECRET>] [--algorithm <ALG>] [--format <FORMAT>]
+```
+
+Options:
+- `--secret`: Secret key for validation (optional)
+- `--algorithm`: Algorithm for validation (HS256, HS384, HS512, RS256, RS384, RS512, PS256, PS384, PS512, ES256, ES384)
+- `--format`: Output format (pretty, compact, header, payload)
+
 ### Generation
 ```bash
 strx genpass [--length N] [--no-upper] [--no-lower] [--no-digit] [--symbols]
@@ -159,6 +181,7 @@ strx count <words|lines|chars|bytes|graphemes>
 - `sm`: SM2/SM3/SM4 (Chinese national cryptography)
 - `regex`: Regular expression operations
 - `password`: Password and ID generation
+- `jwt`: JWT (JSON Web Token) decoding and validation
 - `advanced`: Unicode segmentation and normalization
 
 ## Development

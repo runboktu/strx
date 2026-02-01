@@ -32,6 +32,10 @@ base64 = "0.22"
 hex = "0.4"
 urlencoding = "2"
 
+# JWT
+jsonwebtoken = { version = "9", optional = true }
+serde_json = { version = "1", optional = true }
+
 # 加密
 aes-gcm = { version = "0.10", optional = true }
 aes = { version = "0.8", optional = true }
@@ -57,7 +61,7 @@ icu_normalizer = { version = "1.4", optional = true }
 pem = { version = "3", optional = true }
 
 [features]
-default = ["crypto", "sm", "regex", "password", "advanced"]
+default = ["crypto", "sm", "regex", "password", "advanced", "jwt"]
 
 # 核心功能
 crypto = ["dep:aes-gcm", "dep:aes"]
@@ -65,6 +69,7 @@ sm = ["dep:sm2", "dep:sm3", "dep:sm4", "dep:pem"]
 regex = ["dep:regex"]
 password = ["dep:uuid", "dep:nanoid", "dep:ulid"]
 advanced = ["dep:unicode-segmentation", "dep:icu_normalizer"]
+jwt = ["dep:jsonwebtoken", "dep:serde_json"]
 
 
 

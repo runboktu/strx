@@ -1,4 +1,8 @@
 use crate::ops::{crypto, encode, hash, info, info::CountWhat, password, password::UuidVersion};
+
+#[cfg(feature = "jwt")]
+use crate::ops::jwt;
+
 use clap::{Parser, Subcommand, ValueEnum};
 
 #[derive(Parser, Debug)]
@@ -187,6 +191,22 @@ pub enum Commands {
         #[arg(value_enum)]
         what: CountWhat,
     },
+
+    #[cfg(feature = "jwt")]
+    /// Decode and validate JWT
+    Jwt {
+        /// Secret key for validation (optional)
+        #[arg(short, long)]
+        secret: Option<String>,
+
+        /// Algorithm for validation
+        #[arg(short, long)]
+        algorithm: Option<String>,
+
+        /// Output format
+        #[arg(short, long, default_value = "pretty")]
+        format: JwtFormat,
+    },
 }
 
 #[derive(ValueEnum, Debug, Clone, Copy, PartialEq, Eq)]
@@ -253,6 +273,27 @@ impl From<CipherAlgo> for crypto::CipherAlgorithm {
             CipherAlgo::Sm4Cbc => crypto::CipherAlgorithm::Sm4Cbc,
             #[cfg(all(feature = "sm", feature = "crypto"))]
             CipherAlgo::Sm4Gcm => crypto::CipherAlgorithm::Sm4Gcm,
+        }
+    }
+}
+
+#[cfg(feature = "jwt")]
+#[derive(ValueEnum, Debug, Clone, Copy, PartialEq, Eq)]
+pub enum JwtFormat {
+    Pretty,
+    Compact,
+    Header,
+    Payload,
+}
+
+#[cfg(feature = "jwt")]
+impl From<JwtFormat> for jwt::JwtOutputFormat {
+    fn from(format: JwtFormat) -> Self {
+        match format {
+            JwtFormat::Pretty => jwt::JwtOutputFormat::Pretty,
+            JwtFormat::Compact => jwt::JwtOutputFormat::Compact,
+            JwtFormat::Header => jwt::JwtOutputFormat::Header,
+            JwtFormat::Payload => jwt::JwtOutputFormat::Payload,
         }
     }
 }
